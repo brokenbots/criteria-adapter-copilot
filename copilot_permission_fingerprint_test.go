@@ -162,6 +162,7 @@ func TestForgetToolCommand(t *testing.T) {
 		t.Fatalf("forgot failed: entry persisted after completion")
 	}
 }
+
 // TestAssistantToolRequestRecorded pins the SECOND recording path: commands are taken from the model's assistant tool requests (AssistantMessageData.ToolRequests), which arrive before the CLI's permission gate fires for the same ToolCallID - no ToolExecutionStart event exists in any live run.
 func TestAssistantToolRequestRecorded(t *testing.T) {
 	t.Setenv(includeSensitivePermissionDetailsEnv, "")
